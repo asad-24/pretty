@@ -1,0 +1,262 @@
+@import "tailwindcss";
+
+:root{
+  --bone: #F7F4EF;
+  --ink: #1A1714;
+  --ink-soft: #534C46;
+  --clay: #C8A39A;
+  --clay-deep: #A8786D;
+  --line: #D9D3CB;
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+html{ -webkit-text-size-adjust: 100%; }
+
+body{
+  background: var(--bone);
+  color: var(--ink);
+  font-family: 'Inter', -apple-system, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* faint paper texture via layered radial noise-ish gradient, very subtle */
+body::before{
+  content:'';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(200,163,154,0.06), transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(168,120,109,0.05), transparent 45%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wrap{
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8vh 6vw 6vh;
+  text-align: center;
+}
+
+.eyebrow{
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--clay-deep);
+  font-weight: 500;
+  margin-bottom: 2.4rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.1s forwards;
+}
+
+/* the wordmark */
+.wordmark{
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  line-height: 0.92;
+}
+
+.wordmark .pretty{
+  font-family: 'Fraunces', serif;
+  font-optical-sizing: auto;
+  font-weight: 300;
+  font-style: normal;
+  font-size: clamp(3.6rem, 14vw, 9.5rem);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  opacity: 0;
+  transform: translateX(18px);
+  animation: settleLeft 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+}
+
+.wordmark .dotae{
+  font-family: 'Fraunces', serif;
+  font-optical-sizing: auto;
+  font-weight: 300;
+  font-style: italic;
+  font-size: clamp(3.6rem, 14vw, 9.5rem);
+  letter-spacing: 0.01em;
+  color: var(--clay-deep);
+  opacity: 0;
+  transform: translateX(-18px);
+  animation: settleRight 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+}
+
+@keyframes settleLeft{
+  from{ opacity: 0; transform: translateX(18px); }
+  to{ opacity: 1; transform: translateX(0); }
+}
+@keyframes settleRight{
+  from{ opacity: 0; transform: translateX(-18px); }
+  to{ opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeUp{
+  from{ opacity: 0; transform: translateY(8px); }
+  to{ opacity: 1; transform: translateY(0); }
+}
+
+.tagline{
+  margin-top: 2.2rem;
+  font-size: clamp(0.95rem, 1.6vw, 1.15rem);
+  color: var(--ink-soft);
+  font-weight: 400;
+  max-width: 34ch;
+  line-height: 1.55;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.9s forwards;
+}
+
+.market-note{
+  margin-top:0.9rem;
+  font-size:0.85rem;
+  color:#8A8278;
+  animation-delay:1.0s;
+}
+
+.rule{
+  width: 1px;
+  height: 56px;
+  background: var(--line);
+  margin: 2.8rem auto;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 1.3s forwards;
+}
+
+.for-sale-block{
+  opacity: 0;
+  animation: fadeUp 0.8s ease 1.4s forwards;
+  width: 100%;
+  max-width: 420px;
+}
+
+.for-sale-label{
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--clay-deep);
+  font-weight: 500;
+  margin-bottom: 0.9rem;
+}
+
+.for-sale-text{
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
+  margin-bottom: 2.4rem;
+}
+
+/* form */
+form{
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  text-align: left;
+}
+
+.field{
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+label{
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+input, textarea{
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  padding: 0.55rem 0.1rem;
+  outline: none;
+  transition: border-color 0.25s ease;
+}
+
+input::placeholder, textarea::placeholder{
+  color: #B6AEA5;
+}
+
+input:focus, textarea:focus{
+  border-bottom-color: var(--clay-deep);
+}
+
+input:focus-visible, textarea:focus-visible, button:focus-visible{
+  outline: 2px solid var(--clay-deep);
+  outline-offset: 3px;
+}
+
+textarea{
+  resize: vertical;
+  min-height: 72px;
+  font-family: 'Inter', sans-serif;
+}
+
+button{
+  margin-top: 0.8rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--bone);
+  background: var(--ink);
+  border: none;
+  padding: 0.95rem 1.4rem;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.15s ease;
+}
+
+button:hover{
+  background: var(--clay-deep);
+}
+
+button:active{
+  transform: scale(0.985);
+}
+
+.status-msg{
+  font-size: 0.85rem;
+  margin-top: 0.6rem;
+  min-height: 1.2em;
+}
+
+.status-msg.success{ color: var(--clay-deep); }
+.status-msg.error{ color: #A33; }
+
+footer{
+  margin-top: 4rem;
+  font-size: 0.78rem;
+  color: #A39B91;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 1.5s forwards;
+}
+
+@media (prefers-reduced-motion: reduce){
+  .eyebrow, .wordmark .pretty, .wordmark .dotae, .tagline, .rule, .for-sale-block, footer{
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@media (max-width: 480px){
+  .wrap{ padding: 7vh 7vw 5vh; }
+  .for-sale-block{ max-width: 100%; }
+}
