@@ -2,7 +2,7 @@
 
 import { FormEvent, useState } from "react";
 
-const FORM_ENDPOINT = "https://formsubmit.co/ajax/devasad24@gmail.com";
+const FORM_ENDPOINT = "https://formspree.io/f/mkoallvg";
 
 type SubmitState = {
   status: "idle" | "loading" | "success" | "error";
@@ -101,8 +101,6 @@ export default function EnquiryForm() {
         ></textarea>
       </div>
       <input type="hidden" name="_subject" value="New enquiry — pretty.ae" />
-      <input type="hidden" name="_captcha" value="false" />
-      <input type="hidden" name="_template" value="table" />
       <button type="submit" disabled={isSubmitting}>
         Send enquiry
       </button>
