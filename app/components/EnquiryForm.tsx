@@ -2,7 +2,7 @@
 
 import { FormEvent, useState } from "react";
 
-const FORMSPREE_ENDPOINT = "https://formspree.io/f/mkoallvg";
+const FORM_ENDPOINT = "https://formsubmit.co/ajax/devasad24@gmail.com";
 
 type SubmitState = {
   status: "idle" | "loading" | "success" | "error";
@@ -26,7 +26,7 @@ export default function EnquiryForm() {
     setSubmitState({ status: "loading", message: "Sending..." });
 
     try {
-      const response = await fetch(FORMSPREE_ENDPOINT, {
+      const response = await fetch(FORM_ENDPOINT, {
         method: "POST",
         body: data,
         headers: {
@@ -41,7 +41,7 @@ export default function EnquiryForm() {
       form.reset();
       setSubmitState({
         status: "success",
-        message: "Thank you. Your enquiry has been sent.",
+        message: "Thank you — your enquiry has been sent.",
       });
     } catch {
       setSubmitState({
@@ -54,7 +54,7 @@ export default function EnquiryForm() {
   return (
     <form
       id="enquiry-form"
-      action={FORMSPREE_ENDPOINT}
+      action={FORM_ENDPOINT}
       method="POST"
       onSubmit={handleSubmit}
     >
@@ -82,13 +82,13 @@ export default function EnquiryForm() {
       </div>
       <div className="field">
         <label htmlFor="offer">Offer (optional)</label>
-          <input
+        <input
           type="text"
-            id="offer"
-            name="offer"
-            placeholder="AED or USD amount"
+          id="offer"
+          name="offer"
+          placeholder="AED or USD amount"
           disabled={isSubmitting}
-          />
+        />
       </div>
       <div className="field">
         <label htmlFor="message">Message</label>
@@ -101,6 +101,8 @@ export default function EnquiryForm() {
         ></textarea>
       </div>
       <input type="hidden" name="_subject" value="New enquiry — pretty.ae" />
+      <input type="hidden" name="_captcha" value="false" />
+      <input type="hidden" name="_template" value="table" />
       <button type="submit" disabled={isSubmitting}>
         Send enquiry
       </button>
